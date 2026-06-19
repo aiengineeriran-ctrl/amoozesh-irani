@@ -1,0 +1,657 @@
+مهندس هوش مصنوعی, [29/03/1405 12:15 ب.ظ]
+<index html>
+<html lang='fa' dir='rtl'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>آموزش ایرانی | مرجع بهره‌وری و هوش مصنوعی</title>
+    <meta name="description" content="آموزش‌های کاربردی بهره‌وری سازمانی و هوش مصنوعی برای شرکت‌های دولتی و خصوصی">
+    
+    <!-- Google Analytics (141414) -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXX');
+    </script> -->
+
+    <style>
+        /* ===== ریست و فونت ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            background: #fdfdfd;
+            color: #333;
+            direction: rtl;
+            line-height: 1.8;
+            padding-top: 70px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== منوی ناوبری ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 12px 0;
+            backdrop-filter: blur(10px);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff9f43;
+        }
+        .logo span {
+            color: #2d3436;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            font-size: 15px;
+        }
+        .nav-links a {
+            color: #2d3436;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #ff9f43;
+        }
+        .nav-cta {
+            background: #ff9f43;
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: background 0.3s;
+        }
+        .nav-cta:hover {
+            background: #e67e22 !important;
+            color: #fff !important;
+        }
+
+        /* ===== هدر اصلی ===== */
+        .hero {
+            background: linear-gradient(135deg, #ff9f43 0%, #f39c12 100%);
+            color: #fff;
+            padding: 80px 0 100px;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .hero h2 {
+            font-size: 26px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        .hero .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #fff;
+            color: #ff9f43;
+
+مهندس هوش مصنوعی, [29/03/1405 12:15 ب.ظ]
+}
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        .btn-outline:hover {
+            background: #fff;
+            color: #ff9f43;
+            transform: translateY(-3px);
+        }
+
+        /* ===== بخش‌های عمومی ===== */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #f0ebe6;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #2d3436;
+            text-align: center;
+        }
+        .section-sub {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 17px;
+        }
+
+        /* ===== مزایا ===== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .benefit-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s;
+            border: 1px solid #f0ebe6;
+        }
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 159, 67, 0.15);
+            border-color: #ff9f43;
+        }
+        .benefit-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .benefit-card h3 {
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+        .benefit-card p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        /* ===== خدمات / دوره‌ها ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid #ff9f43;
+            transition: all 0.4s;
+        }
+        .service-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        .service-card h3 {
+            color: #ff9f43;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            color: #555;
+            font-size: 15px;
+        }
+        .service-tag {
+            display: inline-block;
+            background: #fef0e5;
+            color: #ff9f43;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* ===== درباره ما ===== */
+        .about-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff9f43;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* ===== نظرات ===== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+مهندس هوش مصنوعی, [29/03/1405 12:16 ب.ظ]
+gap: 25px;
+        }
+        .testimonial-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0ebe6;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .testimonial-card .name {
+            font-weight: bold;
+            color: #2d3436;
+        }
+        .testimonial-card .job {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* ===== تماس ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-info {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        }
+        .contact-info p {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-info .icon {
+            font-size: 22px;
+            width: 30px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border 0.3s;
+            background: #fafafa;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #ff9f43;
+            outline: none;
+            background: #fff;
+        }
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .contact-form .btn {
+            width: 100%;
+            background: #ff9f43;
+            color: #fff;
+            font-size: 18px;
+        }
+        .contact-form .btn:hover {
+            background: #e67e22;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            background: #f0ebe6;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background: #ff9f43;
+            color: #fff;
+        }
+
+        /* ===== فوتر ===== */
+        .footer {
+            background: #2d3436;
+            color: #ccc;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+        .footer a {
+            color: #ff9f43;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            .hero h2 {
+                font-size: 20px;
+            }
+            .navbar .container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 13px;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .about-wrapper {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .hero {
+                padding: 60px 0 70px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero .btn-group {
+
+مهندس هوش مصنوعی, [29/03/1405 12:16 ب.ظ]
+<span class="service-tag">آنلاین</span>
+                </div>
+                <div class="service-card">
+                    <h3>تحلیل داده </h3>
+                    <p>آموزش کتابخانه‌های تحلیل داده برای تصمیم‌گیری بهتر</p>
+                    <span class="service-tag"> آنلاین</span>
+                </div>
+                <div class="service-card">
+                    <h3>دستیار هوشمند سازمانی</h3>
+                    <p>طراحی و پیاده‌سازی چت‌بات و دستیاراختصاصی برای سازمان شما</p>
+                    <span class="service-tag">مشاوره </span>
+                </div>
+                <div class="service-card">
+                    <h3>اتوماسیون اداری</h3>
+                    <p>آموزش ابزارهای اتوماسیون و کاهش کارهای تکراری با کمترین هزینه</p>
+                    <span class="service-tag">کاربردی</span>
+                </div>
+                <div class="service-card">
+                    <h3>داشبورد مدیریتی</h3>
+                    <p>ساخت داشبوردهای تعاملی برای پایش لحظه‌ای عملکرد سازمان</p>
+                    <span class="service-tag">پروژه‌محور</span>
+                </div>
+                <div class="service-card">
+                    <h3>تفکر سیستمی و حل مسئله</h3>
+                    <p>مهارت‌های نرم برای مدیران و کارشناسان جهت بهبود فرآیندها</p>
+                    <span class="service-tag">مدیریتی</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== درباره ما ===== -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">🏢 درباره ما</h2>
+            <p class="section-sub">چرا به آموزش ایرانی اعتماد دارید؟</p>
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <p>آموزش ایرانی با هدف انتقال دانش روز به سازمان‌های دولتی و خصوصی فعالیت خود را آغاز کرده است. ما معتقدیم آموزش مؤثر، کلید اصلی بهره‌وری و رشد پایدار است.</p>
+                    <p>تیم ما متشکل از متخصصین با تجربه در حوزه هوش مصنوعی، تحلیل داده و مدیریت فرآیند است که محتوای آموزشی را متناسب با نیاز واقعی بازار طراحی می‌کنند.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">+۱۵۰</div>
+                            <div class="stat-label">سازمان همکار</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">۹۸٪</div>
+                            <div class="stat-label">رضایت مشتریان</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+۴۰</div>
+                            <div class="stat-label">دوره فعال</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1;min-width:200px;background:#fef0e5;padding:40px;border-radius:20px;text-align:center;">
+                    <div style="font-size:80px;">🎓</div>
+                    <p style="font-weight:bold;color:#2d3436;margin-top:10px;">یادگیری </p>
+                    <p style="color:#7f8c8d;font-size:14px;">با ما همراه باشید</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== نظرات مشتریان ===== -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">🗣️ نظرات مشتریان</h2>
+            <p class="section-sub">آنچه مدیران و کارشناسان درباره ما می‌گویند</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"بعد از شرکت در دوره هوش مصنوعی، زمان تهیه گزارش‌های ماهانه از ۳ روز به ۴ ساعت رسید."</p>
+                    <div class="name">مهندس رضایی</div>
+
+هوشنگ صیدالی, [29/03/1405 12:16 ب.ظ]
+<div class="job">مدیر برنامه‌ریزی، شرکت ملی گاز </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"دستگاه اداری ما با کمک دستیار هوشمند طراحی شده، ۳۰٪ بهره‌وری افزایش پیدا کرده است."</p>
+                    <div class="name">دکتر کریمی</div>
+                    <div class="job">معاون توسعه، وزارت علوم</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"محتوای آموزشی بسیار کاربردی بود و تیم ما توانست پروژه‌های خود را با کیفیت بالاتری پیش ببرد."</p>
+                    <div class="name">خانم جعفری</div>
+                    <div class="job">مدیر منابع انسانی، شرکت پارس حزر</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== تماس با ما ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-titl
+
+مهندس هوش مصنوعی, [29/03/1405 12:16 ب.ظ]
+flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== منوی ناوبری ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">آموزش <span>ایرانی</span></div>
+            <ul class="nav-links">
+                <li><a href="#benefits">مزایا</a></li>
+                <li><a href="#services">دوره‌ها</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="#testimonials">نظرات</a></li>
+                <li><a href="#contact" class="nav-cta">تماس با ما</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== هدر ===== -->
+    <header class="hero">
+        <div class="container">
+            <h1>آموزش ایرانی</h1>
+            <h2>نتیجه بهتر با کار کمتر در صورت آموزش بیشتر</h2>
+            <p>مرجع آموزش‌های کاربردی بهره‌وری سازمانی و هوش مصنوعی برای شرکت‌های دولتی و خصوصی</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary">درخواست مشاوره </a>
+                <a href="#services" class="btn btn-outline">مشاهده دوره‌ها</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== مزایا ===== -->
+    <section class="section" id="benefits">
+        <div class="container">
+            <h2 class="section-title">✨ چرا آموزش ایرانی؟</h2>
+            <p class="section-sub">مزایایی که با ما به دست می‌آورید</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">⏱️</span>
+                    <h3>کاهش زمان کارها</h3>
+                    <p>با تکنیک‌های هوشمند، زمان انجام کارها را تا ۴۰٪ کاهش دهید</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📊</span>
+                    <h3>افزایش کیفیت گزارش‌ها</h3>
+                    <p>گزارش‌های حرفه‌ای و تحلیل‌محور با استفاده از ابزارهای نوین</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>تسریع تصمیم‌گیری</h3>
+                    <p>دسترسی به داده‌های صحیح در کمترین زمان ممکن</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3>کاهش خطاهای انسانی</h3>
+                    <p>اتوماسیون فرآیندها و کاهش اشتباهات رایج</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🚀</span>
+                    <h3>بهبود بهره‌وری کارکنان</h3>
+                    <p>توانمندسازی نیروی انسانی با مهارت‌های روز دنیا</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🤖</span>
+                    <h3>ساخت دستیار اختصاصی سازمان</h3>
+                    <p>طراحی و پیاده‌سازی هوش مصنوعی متناسب با نیاز شما</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== خدمات / دوره‌ها ===== -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">📚 دوره‌های آموزشی</h2>
+            <p class="section-sub">محتوای کاربردی و پروژه‌محور برای رشد سازمان شما</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>بهره‌وری با هوش مصنوعی</h3>
+                    <p>آشنایی با ابزارهای هوش مصنوعی و نحوه استفاده از آنها در کارهای روزمره</p>
+
+<section class="section" id="register" style="background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);">
+    <div class="container">
+        <h2 class="section-title" style="color: #2d3436;">📝 ثبت‌نام در دوره</h2>
+        <p class="section-sub">با پر کردن این فرم، مشاوره رایگان دریافت کنید</p>
+        
+        <div style="max-width: 650px; margin: 0 auto; background: #fff; padding: 45px 40px; border-radius: 30px; box-shadow: 0 15px 60px rgba(255,159,67,0.12); border: 1px solid rgba(255,159,67,0.1);">
+            <form id="registerForm" style="display: flex; flex-direction: column; gap: 18px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="text" placeholder="نام" required style="padding: 15px 20px; border: 2px solid #f0ebe6; border-radius: 14px; font-size: 16px; transition: all 0.3s; background: #fafafa;">
+                    <input type="text" placeholder="نام خانوادگی" required style="padding: 15px 20px; border: 2px solid #f0ebe6; border-radius: 14px; font-size: 16px; transition: all 0.3s; background: #fafafa;">
+                </div>
+                
+                <input type="tel" placeholder="📱 شماره تماس (الزامی)" required style="padding: 15px 20px; border: 2px solid #f0ebe6; border-radius: 14px; font-size: 16px; transition: all 0.3s; background: #fafafa;">
+                
+                <input type="email" placeholder="✉️ ایمیل (اختیاری)" style="padding: 15px 20px; border: 2px solid #f0ebe6; border-radius: 14px; font-size: 16px; transition: all 0.3s; background: #fafafa;">
+                
+                <select required style="padding: 15px 20px; border: 2px solid #f0ebe6; border-radius: 14px; font-size: 16px; background: #fafafa; color: #555; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23555" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>'); background-repeat: no-repeat; background-position: left 20px center; background-size: 18px;">
+                    <option value="">دوره مورد نظر را انتخاب کنید</option>
+                    <option>بهره‌وری با هوش مصنوعی</option>
+                    <option>تحلیل داده با پایتون</option>
+                    <option>دستیار هوشمند سازمانی</option>
+                </select>
+                
+                <button type="submit" style="background: #ff9f43; color: #fff; padding: 18px; border: none; border-radius: 14px; font-size: 20px; font-weight: bold; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 25px rgba(255,159,67,0.3); margin-top: 8px;">
+                    🚀 ثبت‌نام و دریافت مشاوره
+                </button>
+                
+                <p style="text-align: center; font-size: 13px; color: #aaa; margin-top: 5px;">* پس از ثبت‌نام، کارشناسان ما با شما تماس می‌گیرند</p>
+            </form>
+        </div>
+    </div>
+</section>
